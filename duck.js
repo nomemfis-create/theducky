@@ -1,6 +1,7 @@
 // Общие помощники сайта THE DUCK LITE
 const DUCK = {
-  api: 'https://the-ducky-vpn.rusdoxx.workers.dev',
+  // свой домен открывается из РФ; *.workers.dev — запасной адрес
+  apis: ['https://api.theducky.ru', 'https://the-ducky-vpn.rusdoxx.workers.dev'],
   bot: 'THE_DUCKY_VPS_BOT',
   plans: [
     { id: 'm1', title: '1 месяц', days: 30, rub: 50, stars: 35, save: 0 },
@@ -20,16 +21,22 @@ DUCK.date = (t) => new Date(t * 1000).toLocaleDateString('ru-RU', { timeZone: 'E
 DUCK.gb = (b) => { const v = b / 1073741824; return (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10).toString().replace('.', ','); };
 DUCK.days = (t) => Math.max(0, Math.ceil((t * 1000 - Date.now()) / 86400000));
 DUCK.plural = (n, a, b, c) => { const x = Math.abs(n) % 100, y = x % 10; return x > 10 && x < 20 ? c : y > 1 && y < 5 ? b : y === 1 ? a : c; };
+DUCK.api = (() => { try { return sessionStorage.getItem('duckApi'); } catch { return null; } })() || DUCK.apis[0];
 DUCK.call = async (path, body, timeout = 12000) => {
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), timeout);
-  try {
-    const r = await fetch(DUCK.api + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal } : { signal: ctl.signal });
-    const j = await r.json().catch(() => ({ ok: false, message: 'Сервер ответил странно' }));
-    return j;
-  } catch (e) {
-    return { ok: false, offline: true, message: 'Сервер не отвечает. Попробуй ещё раз или купи через Telegram-бота.' };
-  } finally { clearTimeout(t); }
+  const order = [DUCK.api, ...DUCK.apis.filter((u) => u !== DUCK.api)];
+  for (let i = 0; i < order.length; i++) {
+    const base = order[i], last = i === order.length - 1;
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), last ? timeout : Math.min(timeout, 8000));
+    try {
+      const r = await fetch(base + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal } : { signal: ctl.signal });
+      if (r.status >= 520 && !last) continue; // домен ещё не подключён к воркеру
+      if (base !== DUCK.api) { DUCK.api = base; try { sessionStorage.setItem('duckApi', base); } catch {} }
+      return await r.json().catch(() => ({ ok: false, message: 'Сервер ответил странно' }));
+    } catch (e) {
+      if (last) return { ok: false, offline: true, message: 'Сервер не отвечает. Попробуй ещё раз или купи через Telegram-бота.' };
+    } finally { clearTimeout(t); }
+  }
 };
 DUCK.toast = (text) => {
   let el = document.querySelector('.toast');
