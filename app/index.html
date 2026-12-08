@@ -204,6 +204,11 @@
         <div class="row"><button class="btn btn-sm" data-reveal="1">${E('sparkle')}Показать</button><button class="btn btn-w btn-sm" data-copy="${DUCK.esc(s.key)}">Скопировать</button></div>
         <button class="btn btn-g btn-block" data-open="${DUCK.esc(S.openUrl)}">${E('rocket')}Открыть в приложении</button>
       </div>
+      ${s.subUrl ? `<div class="card kv">
+        <div class="h" style="font-size:20px">${E('link')}Ссылка-подписка</div>
+        <div class="muted">Для iPhone, Mac и любых VPN-приложений: Happ, v2RayTun. Ссылка только твоя — не делись ей.</div>
+        <div class="row"><button class="btn btn-w btn-sm" data-copy="${DUCK.esc(s.subUrl)}">${E('link')}Скопировать</button><button class="btn btn-sm" data-open="${DUCK.esc(s.subUrl)}">${E('phone')}Добавить в Happ</button></div>
+      </div>` : ''}
       <div class="card kv">
         <div>${E('users')} Устройств: <b>${s.devices}</b> из ${s.maxDevices}</div>
         <div class="muted">Сменил телефон и новый не пускает? Сбрось устройства — ключ заработает на новых. Можно раз в сутки.</div>
