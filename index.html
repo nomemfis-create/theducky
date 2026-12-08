@@ -31,7 +31,6 @@
         <a class="btn" id="heroBot" href="#"><img class="emo" src="assets/emoji/rocket.png" alt="">Купить в Telegram</a>
         <a class="btn btn-w" href="#plans"><img class="emo" src="assets/emoji/crypto.png" alt="">Купить на сайте</a>
       </div>
-      <div class="slots" id="slots"><img class="emo" src="assets/emoji/users.png" alt="">Свободно мест: <b id="slotsN">—</b><span class="slot-bar" id="slotBar"></span></div>
     </div>
     <div class="art rise" style="animation-delay:.1s">
       <div class="card ban-box"><img class="ban" src="assets/banners/main.png" alt="THE DUCK LITE"></div>
@@ -95,7 +94,7 @@
   <div class="wrap">
     <h2 class="sec-h"><img class="pix" src="assets/emoji/question.png" alt="">Вопросы</h2>
     <div class="faq">
-      <details class="card"><summary>Почему так дёшево?</summary><p>Мы продаём ограниченное число мест: у каждого свои 100 ГБ в месяц, и мы не продаём больше, чем выдерживают серверы. Когда места заканчиваются — продажа закрывается до освобождения.</p></details>
+      <details class="card"><summary>Почему так дёшево?</summary><p>Мы не тратим деньги на рекламу и офисы: только серверы и приложение. У каждого свои 100 ГБ в месяц — этого хватает на видео, соцсети и работу.</p></details>
       <details class="card"><summary>Что будет, если трафик закончится?</summary><p>VPN перестанет подключаться до обнуления счётчика — дата видна в приложении и в боте. Подписка при этом продолжает действовать.</p></details>
       <details class="card"><summary>Как оплатить картой?</summary><p>В боте выбери «Карта / СБП», переведи сумму по номеру телефона и пришли скриншот чека. Мы проверим и пришлём ключ, обычно в течение часа.</p></details>
       <details class="card"><summary>Можно продлить заранее?</summary><p>Да — новый срок добавится к текущему, ключ останется тем же, ничего переустанавливать не нужно.</p></details>
@@ -141,12 +140,9 @@
   renderPlans(DUCK.plans);
 
   DUCK.call('/api/site/info').then((j) => {
-    if (!j.ok) { $('#slotsN').textContent = '?'; return; }
+    if (!j.ok) return;
     renderPlans(j.plans);
     if (j.links) { $('#dlA').href = j.links.android; $('#dlW').href = j.links.windows; }
-    const s = j.slots;
-    $('#slotsN').textContent = `${s.free} из ${s.total}`;
-    $('#slotBar').innerHTML = Array.from({ length: s.total }, (_, i) => `<i class="${i < s.free ? '' : 'off'}"></i>`).join('');
   });
 
   $('#keyForm').addEventListener('submit', async (e) => {

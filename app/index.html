@@ -124,7 +124,6 @@
         <div class="card kv">
           <div class="big">Привет, ${DUCK.esc((S.me.name || '').split(' ')[0] || 'друг')}!</div>
           <div>${E('lock')} Подписки пока нет — выбери тариф и подключись за минуту.</div>
-          <div>${E('users')} Свободно мест: <b>${S.slots.free}</b> из ${S.slots.total}</div>
         </div>
         <button class="btn btn-block" data-go="buy">${E('rocket')}Купить подписку</button>`;
     } else {
@@ -164,10 +163,10 @@
         <div class="pr">${p.rub} ₽${p.id !== 'm1' ? `<i>≈ ${Math.round(p.rub / (p.days / 30))} ₽/мес</i>` : ''}</div>
       </div>`).join('');
     const p = S.plans.find((x) => x.id === plan) || S.plans[0];
-    const blocked = S.needsSlot && S.slots.free <= 0;
+    const blocked = S.needsSlot && S.open === false;
     $('#slotsNote').hidden = !blocked && !(S.sub && S.sub.status !== 'expired');
     $('#slotsNote').innerHTML = blocked
-      ? `${E('hourglass')} <b>Все места заняты.</b> Загляни чуть позже — места освобождаются, когда заканчиваются подписки.`
+      ? `${E('hourglass')} <b>Продажи сейчас на паузе.</b> Загляни чуть позже — скоро откроем.`
       : `${E('info')} Срок добавится к текущей подписке.`;
     $('#meth').innerHTML = blocked ? '' : `
       <button class="btn" data-pay="stars">${E('star')}Telegram Stars<span>${p.stars}</span></button>
