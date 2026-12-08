@@ -124,22 +124,24 @@
         <div class="card kv">
           <div class="big">Привет, ${DUCK.esc((S.me.name || '').split(' ')[0] || 'друг')}!</div>
           <div>${E('lock')} Подписки пока нет — выбери тариф и подключись за минуту.</div>
+          ${S.trial ? `<div>${E('gift')} Или попробуй бесплатно: <b>${S.trialDays} ${DUCK.plural(S.trialDays, 'день', 'дня', 'дней')}</b> и ${S.trialGb} ГБ</div>` : ''}
         </div>
-        <button class="btn btn-block" data-go="buy">${E('rocket')}Купить подписку</button>`;
+        ${S.trial ? `<button class="btn btn-g btn-block" data-trial="1">${E('gift')}${S.trialDays} ${DUCK.plural(S.trialDays, 'день', 'дня', 'дней')} бесплатно</button>` : ''}
+        <button class="btn ${S.trial ? 'btn-w ' : ''}btn-block" data-go="buy">${E('rocket')}Купить подписку</button>`;
     } else {
       const pct = Math.min(100, Math.round(s.used / s.total * 100));
-      const tag = s.status === 'active' ? '<span class="tag g">активна</span>' : `<span class="tag r">${DUCK.status[s.status]}</span>`;
+      const tag = s.status !== 'active' ? `<span class="tag r">${DUCK.status[s.status]}</span>` : '<span class="tag g">активна</span>';
       html = `
         <div class="card kv">
           <div style="justify-content:space-between"><span class="big">${DUCK.esc(s.planTitle || '')}</span>${tag}</div>
           <div>${E('calendar')} До <b>${DUCK.date(s.expire)}</b> · ${s.status === 'expired' ? 'закончилась' : `осталось ${s.daysLeft} ${DUCK.plural(s.daysLeft, 'день', 'дня', 'дней')}`}</div>
           <div>${E('gb')} Трафик: <b>${DUCK.gb(s.used)}</b> из ${DUCK.gb(s.total)} ГБ</div>
           <div class="meter ${pct > 90 ? 'warn' : ''}"><i style="width:${pct}%"></i></div>
-          <div>${E('clock')} Счётчик обнулится ${DUCK.date(s.periodEnd)}</div>
+          <div>${s.trial ? `${E('gift')} Понравится — оформи подписку, ключ останется тем же` : `${E('clock')} Счётчик обнулится ${DUCK.date(s.periodEnd)}`}</div>
           <div>${E('users')} Устройств: ${s.devices} из ${s.maxDevices}</div>
         </div>
         <div class="row">
-          <button class="btn" data-go="buy">${E('rocket')}Продлить</button>
+          <button class="btn" data-go="buy">${E('rocket')}${s.trial ? 'Купить' : 'Продлить'}</button>
           <button class="btn btn-g" data-open="${DUCK.esc(S.openUrl)}">${E('key')}В приложение</button>
         </div>`;
     }
@@ -249,9 +251,18 @@
   }
 
   document.body.addEventListener('click', async (e) => {
-    const t = e.target.closest('[data-go],[data-open],[data-plan],[data-pay],[data-copy],[data-share],[data-reveal],[data-reset]');
+    const t = e.target.closest('[data-go],[data-open],[data-plan],[data-pay],[data-copy],[data-share],[data-reveal],[data-reset],[data-trial]');
     if (!t) return;
-    if (t.dataset.go) { hap(); switchView(t.dataset.go); }
+    if (t.dataset.trial) {
+      if (t.classList.contains('busy')) return;
+      hap('medium'); t.classList.add('busy');
+      const j = await call('trial');
+      t.classList.remove('busy');
+      if (!j.ok) { ok('error'); alertMsg(j.message || 'Не получилось'); if (j.code === 'used') load(); return; }
+      ok(); S = j.state; view = 'home'; renderAll();
+      DUCK.toast('Пробный период включён — ключ в чате с ботом');
+    }
+    else if (t.dataset.go) { hap(); switchView(t.dataset.go); }
     else if (t.dataset.open) { hap(); open(t.dataset.open); }
     else if (t.dataset.plan) { hap(); plan = t.dataset.plan; renderBuy(); }
     else if (t.dataset.pay) pay(t.dataset.pay, t);
