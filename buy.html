@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оплата — THE DUCK LITE</title>
+<meta name="theme-color" content="#fffaf0">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="duck.css">
+<script src="duck.js"></script>
+<style>
+  main { padding: 34px 0 60px; }
+  .box { max-width: 620px; margin: 0 auto; display: grid; gap: 26px; }
+  .pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pick button { padding: 14px 8px 12px; display: grid; gap: 6px; justify-items: center; cursor: pointer; font: inherit; color: inherit; transition: transform .25s var(--spring); }
+  .pick button b { font: 400 20px/1 var(--f-pix); text-transform: uppercase; }
+  .pick button span { font: 400 30px/1 var(--f-pix); }
+  .pick button.on { --face: var(--y2); --stepc: var(--y5); transform: translateY(-3px); }
+  .keybig { font: 400 30px/1.2 var(--f-pix); letter-spacing: .06em; text-align: center; padding: 16px 10px; background: var(--y1); box-shadow: 0 0 0 3px var(--ink), inset 0 -5px 0 var(--y3); word-break: break-all; }
+  .wait { display: flex; gap: 14px; align-items: center; }
+  .wait img { width: 64px; height: 64px; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; }
+  h1 { font: 400 38px/1.05 var(--f-pix); text-transform: uppercase; margin: 0; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="./"><img class="pix" src="assets/favicon.png" alt=""><b>THE DUCK</b><small>LITE</small></a></div></header>
+<main><div class="wrap box">
+  <div class="card ban-box"><img class="ban" id="ban" src="assets/banners/crypto.png" alt=""></div>
+
+  <div id="stPick" class="card" style="display:grid;gap:18px">
+    <h1>Оплата криптой</h1>
+    <div class="pick" id="pick"></div>
+    <p class="muted" style="margin:0">Платёж принимает @CryptoBot: USDT, TON, BTC и другие монеты. Ключ появится на этой странице сразу после оплаты — не закрывай её.</p>
+    <button class="btn btn-block" id="go"><img class="emo" src="assets/emoji/crypto.png" alt="">Оплатить <span id="sum"></span></button>
+    <a class="btn btn-w btn-block" id="viaBot" href="#"><img class="emo" src="assets/emoji/star.png" alt="">Stars или СБП — в Telegram-боте</a>
+  </div>
+
+  <div id="stWait" class="card" style="display:grid;gap:18px" hidden>
+    <div class="wait"><img class="pix bob" src="assets/emoji/hourglass.png" alt=""><div><h1>Ждём оплату</h1><div class="muted">Счёт открыт в новой вкладке. Как только оплата пройдёт, здесь появится ключ.</div></div></div>
+    <div class="row"><a class="btn" id="payAgain" target="_blank" rel="noopener" href="#"><img class="emo" src="assets/emoji/crypto.png" alt="">Открыть счёт</a><a class="btn btn-w" id="payTg" target="_blank" rel="noopener" href="#"><img class="emo" src="assets/emoji/chat.png" alt="">Оплатить в Telegram</a></div>
+    <button class="btn btn-w btn-sm" id="reset" style="justify-self:start">Выбрать другой тариф</button>
+  </div>
+
+  <div id="stDone" class="card" style="display:grid;gap:18px" hidden>
+    <h1>Готово! Ключ:</h1>
+    <div class="keybig" id="key"></div>
+    <div class="muted" id="exp"></div>
+    <div class="row">
+      <button class="btn" id="copy"><img class="emo" src="assets/emoji/key.png" alt="">Скопировать</button>
+      <a class="btn btn-g" id="open" href="#"><img class="emo" src="assets/emoji/rocket.png" alt="">Открыть в приложении</a>
+    </div>
+    <div class="row">
+      <a class="btn btn-w btn-sm" id="dlA" href="#"><img class="emo" src="assets/emoji/android.png" alt="">Android</a>
+      <a class="btn btn-w btn-sm" id="dlW" href="#"><img class="emo" src="assets/emoji/windows.png" alt="">Windows</a>
+      <a class="btn btn-b btn-sm" id="bind" href="#"><img class="emo" src="assets/emoji/link.png" alt="">Привязать к Telegram</a>
+    </div>
+    <p class="muted" style="margin:0">Сохрани ключ. Привяжи его к Telegram — тогда бот будет напоминать о продлении, а ключ всегда будет в «Моей подписке».</p>
+  </div>
+
+  <div id="stErr" class="card" hidden><b id="errT"></b></div>
+</div></main>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const show = (id) => { for (const s of ['stPick', 'stWait', 'stDone', 'stErr']) $('#' + s).hidden = s !== id; };
+  let plan = new URLSearchParams(location.search).get('plan') || 'm1';
+  let plans = DUCK.plans;
+  $('#dlA').href = DUCK.links.android; $('#dlW').href = DUCK.links.windows;
+  function renderPick() {
+    $('#pick').innerHTML = plans.map((p) => `<button class="px ${p.id === plan ? 'on' : ''}" data-p="${p.id}"><b>${DUCK.esc(p.title)}</b><span>${p.rub} ₽</span>${p.save ? `<i class="tag g">−${p.save}%</i>` : '<i class="tag">старт</i>'}</button>`).join('');
+    const cur = plans.find((p) => p.id === plan) || plans[0];
+    $('#sum').textContent = `${cur.rub} ₽`;
+    $('#viaBot').href = DUCK.tg('plan_' + cur.id);
+  }
+  $('#pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { plan = b.dataset.p; renderPick(); } });
+  renderPick();
+  DUCK.call('/api/site/info').then((j) => { if (j.ok) { plans = j.plans; renderPick(); if (j.links) { $('#dlA').href = j.links.android; $('#dlW').href = j.links.windows; } } });
+
+  let timer = null;
+  async function poll(token) {
+    clearTimeout(timer);
+    const j = await DUCK.call('/api/site/order?t=' + encodeURIComponent(token));
+    if (j.ok && j.status === 'paid') return done(j);
+    if (j.ok && (j.status === 'expired' || j.status === 'canceled' || j.status === 'failed')) {
+      localStorage.removeItem('duckOrder');
+      DUCK.toast('Счёт истёк — создай новый');
+      show('stPick');
+      return;
+    }
+    if (j.ok && j.payUrl) $('#payTg').href = j.payUrl;
+    timer = setTimeout(() => poll(token), 4000);
+  }
+  function done(j) {
+    localStorage.removeItem('duckOrder');
+    localStorage.setItem('duckKey', j.key);
+    $('#ban').src = 'assets/banners/success.png';
+    $('#key').textContent = j.key;
+    $('#exp').innerHTML = `${DUCK.e('calendar')} Подписка действует до <b>${DUCK.date(j.expire)}</b> · 100 ГБ каждые 30 дней · до 3 устройств`;
+    $('#open').href = j.openUrl;
+    $('#bind').href = j.bindUrl;
+    show('stDone');
+  }
+  $('#copy').onclick = () => DUCK.copy($('#key').textContent);
+  $('#reset').onclick = () => { clearTimeout(timer); localStorage.removeItem('duckOrder'); show('stPick'); };
+  $('#go').onclick = async () => {
+    const btn = $('#go');
+    const w = window.open('', '_blank');
+    btn.classList.add('busy');
+    const j = await DUCK.call('/api/site/order', { plan });
+    btn.classList.remove('busy');
+    if (!j.ok) { if (w) w.close(); DUCK.toast(j.message || 'Не получилось создать счёт'); return; }
+    localStorage.setItem('duckOrder', j.token);
+    $('#payAgain').href = j.payUrl;
+    $('#payTg').href = j.tgUrl || j.payUrl;
+    if (w) w.location = j.payUrl; else location.href = j.payUrl;
+    $('#ban').src = 'assets/banners/wait.png';
+    show('stWait');
+    poll(j.token);
+  };
+  const tok = (location.hash.match(/t=([0-9a-f]+)/) || [])[1] || localStorage.getItem('duckOrder');
+  if (tok) { $('#ban').src = 'assets/banners/wait.png'; show('stWait'); poll(tok); }
+})();
+</script>
+</body>
+</html>

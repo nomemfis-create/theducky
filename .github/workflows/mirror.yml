@@ -1,0 +1,32 @@
+# Зеркало зашифрованного списка серверов: из РФ GitHub Pages открывается лучше, чем Cloudflare.
+name: mirror-servers
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: mirror
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: |
+          mkdir -p b
+          curl -fsS --retry 4 --retry-delay 5 --max-time 60 https://the-ducky-vpn.rusdoxx.workers.dev/blob -o b/servers.new
+          test -s b/servers.new
+          if cmp -s b/servers.new b/servers.dat; then
+            rm b/servers.new
+            # раз в 25 дней — отметка, чтобы GitHub не выключил расписание из-за «неактивности»
+            if [ -z "$(git log -1 --since='25 days ago' --format=%H)" ]; then date -u +%FT%TZ > b/stamp.txt; fi
+          else
+            mv b/servers.new b/servers.dat
+          fi
+      - name: commit
+        run: |
+          git config user.name "duck-mirror"
+          git config user.email "duck-mirror@users.noreply.github.com"
+          git add b
+          git diff --cached --quiet || (git commit -m "mirror: обновлён список серверов" && git push)

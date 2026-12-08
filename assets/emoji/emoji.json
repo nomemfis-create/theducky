@@ -1,0 +1,277 @@
+[
+ {
+  "name": "duck",
+  "emoji": "🦆",
+  "file": "duck.png"
+ },
+ {
+  "name": "duck_lite",
+  "emoji": "🐥",
+  "file": "duck_lite.png"
+ },
+ {
+  "name": "crown",
+  "emoji": "👑",
+  "file": "crown.png"
+ },
+ {
+  "name": "star",
+  "emoji": "⭐",
+  "file": "star.png"
+ },
+ {
+  "name": "card",
+  "emoji": "💳",
+  "file": "card.png"
+ },
+ {
+  "name": "crypto",
+  "emoji": "💎",
+  "file": "crypto.png"
+ },
+ {
+  "name": "ruble",
+  "emoji": "🪙",
+  "file": "ruble.png"
+ },
+ {
+  "name": "gift",
+  "emoji": "🎁",
+  "file": "gift.png"
+ },
+ {
+  "name": "users",
+  "emoji": "👥",
+  "file": "users.png"
+ },
+ {
+  "name": "clock",
+  "emoji": "🕒",
+  "file": "clock.png"
+ },
+ {
+  "name": "calendar",
+  "emoji": "📅",
+  "file": "calendar.png"
+ },
+ {
+  "name": "check",
+  "emoji": "✅",
+  "file": "check.png"
+ },
+ {
+  "name": "cross",
+  "emoji": "❌",
+  "file": "cross.png"
+ },
+ {
+  "name": "warn",
+  "emoji": "⚠️",
+  "file": "warn.png"
+ },
+ {
+  "name": "key",
+  "emoji": "🔑",
+  "file": "key.png"
+ },
+ {
+  "name": "bolt",
+  "emoji": "⚡",
+  "file": "bolt.png"
+ },
+ {
+  "name": "shield",
+  "emoji": "🛡️",
+  "file": "shield.png"
+ },
+ {
+  "name": "globe",
+  "emoji": "🌍",
+  "file": "globe.png"
+ },
+ {
+  "name": "rocket",
+  "emoji": "🚀",
+  "file": "rocket.png"
+ },
+ {
+  "name": "chart",
+  "emoji": "📊",
+  "file": "chart.png"
+ },
+ {
+  "name": "download",
+  "emoji": "📥",
+  "file": "download.png"
+ },
+ {
+  "name": "android",
+  "emoji": "🤖",
+  "file": "android.png"
+ },
+ {
+  "name": "windows",
+  "emoji": "🪟",
+  "file": "windows.png"
+ },
+ {
+  "name": "chat",
+  "emoji": "💬",
+  "file": "chat.png"
+ },
+ {
+  "name": "home",
+  "emoji": "🏠",
+  "file": "home.png"
+ },
+ {
+  "name": "back",
+  "emoji": "⬅️",
+  "file": "back.png"
+ },
+ {
+  "name": "heart",
+  "emoji": "❤️",
+  "file": "heart.png"
+ },
+ {
+  "name": "fire",
+  "emoji": "🔥",
+  "file": "fire.png"
+ },
+ {
+  "name": "sparkle",
+  "emoji": "✨",
+  "file": "sparkle.png"
+ },
+ {
+  "name": "lock",
+  "emoji": "🔒",
+  "file": "lock.png"
+ },
+ {
+  "name": "server",
+  "emoji": "🖥️",
+  "file": "server.png"
+ },
+ {
+  "name": "link",
+  "emoji": "🔗",
+  "file": "link.png"
+ },
+ {
+  "name": "bell",
+  "emoji": "🔔",
+  "file": "bell.png"
+ },
+ {
+  "name": "gear",
+  "emoji": "⚙️",
+  "file": "gear.png"
+ },
+ {
+  "name": "receipt",
+  "emoji": "🧾",
+  "file": "receipt.png"
+ },
+ {
+  "name": "hourglass",
+  "emoji": "⏳",
+  "file": "hourglass.png"
+ },
+ {
+  "name": "gb",
+  "emoji": "💾",
+  "file": "gb.png"
+ },
+ {
+  "name": "wave",
+  "emoji": "👋",
+  "file": "wave.png"
+ },
+ {
+  "name": "plus",
+  "emoji": "➕",
+  "file": "plus.png"
+ },
+ {
+  "name": "minus",
+  "emoji": "➖",
+  "file": "minus.png"
+ },
+ {
+  "name": "info",
+  "emoji": "ℹ️",
+  "file": "info.png"
+ },
+ {
+  "name": "egg",
+  "emoji": "🥚",
+  "file": "egg.png"
+ },
+ {
+  "name": "sun",
+  "emoji": "☀️",
+  "file": "sun.png"
+ },
+ {
+  "name": "moon",
+  "emoji": "🌙",
+  "file": "moon.png"
+ },
+ {
+  "name": "phone",
+  "emoji": "📱",
+  "file": "phone.png"
+ },
+ {
+  "name": "pc",
+  "emoji": "💻",
+  "file": "pc.png"
+ },
+ {
+  "name": "plane",
+  "emoji": "✈️",
+  "file": "plane.png"
+ },
+ {
+  "name": "bag",
+  "emoji": "💰",
+  "file": "bag.png"
+ },
+ {
+  "name": "question",
+  "emoji": "❓",
+  "file": "question.png"
+ },
+ {
+  "name": "party",
+  "emoji": "🎉",
+  "file": "party.png"
+ },
+ {
+  "name": "pin",
+  "emoji": "📌",
+  "file": "pin.png"
+ },
+ {
+  "name": "div_l",
+  "emoji": "➖",
+  "file": "div_l.png"
+ },
+ {
+  "name": "div_m",
+  "emoji": "➖",
+  "file": "div_m.png"
+ },
+ {
+  "name": "div_r",
+  "emoji": "➖",
+  "file": "div_r.png"
+ },
+ {
+  "name": "div_duck",
+  "emoji": "🦆",
+  "file": "div_duck.png"
+ }
+]
