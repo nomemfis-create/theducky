@@ -179,10 +179,15 @@
 
   function renderRef() {
     const r = S.ref;
+    const days = (n) => `${n} ${DUCK.plural(n, 'день', 'дня', 'дней')}`;
     const ex = S.plans.map((p) => `${Math.round(p.rub * r.pct / 100)} ₽ за ${p.id === 'y1' ? 'год' : p.title}`).join(' · ');
     $('#v-ref').innerHTML = `
       <h2 class="h"><img class="pix" src="../assets/emoji/gift.png" alt="">Приглашай друзей</h2>
       <div class="card kv">
+        ${r.inviteDays && r.activationDays ? `
+        <div>${E('gift')} <span><b>+${days(r.inviteDays)} VPN</b>, когда новый друг запустит бота по твоей ссылке.</span></div>
+        <div>${E('check')} <span>Ещё <b>+${days(r.activationDays)}</b> за первое подключение пробного VPN или первую покупку подписки. Всего до <b>${days(r.inviteDays + r.activationDays)}</b> за друга.</span></div>` : ''}
+        <div>${E('calendar')} <span>Начислено за друзей <b>${days(r.bonusDays || 0)}</b>.</span></div>
         <div>${E('ruble')} <span><b>${r.pct}%</b> с каждой покупки друга — тебе на баланс: ${ex}.</span></div>
         <div>${E('check')} Балансом можно оплатить свою подписку.</div>
       </div>
